@@ -1,0 +1,21 @@
+# «Call You» — خدمة الترحيل الحي (Live Push-to-Talk Relay)
+# Cloudflare Workers + Durable Objects — نسخة منقولة من نسخة Deno
+# البروتوكول مطابق تماماً للنسخة الأصلية (انظر worker.js).
+
+name = "call-you-live"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# ملحوظة: لا أسرار هنا.
+# DATABASE_URL (رابط Neon الـ pooled) يُدخَل كـ Secret فقط، من لوحة
+# تحكم Cloudflare (Settings → Variables and Secrets) أو بالأمر:
+#   wrangler secret put DATABASE_URL
+# لا تضعه في [vars] ولا في أي ملف داخل المستودع.
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
